@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>SMC Triangle Scanner</title>
+  <style>
+    body { background:#0b0b0b; color:#fff; font-family:Arial }
+    table { width:100%; border-collapse: collapse }
+    td, th { border:1px solid #333; padding:8px }
+    .LONG { color:#00ff9c }
+    .SHORT { color:#ff4d4d }
+  </style>
+</head>
+<body>
+
+<h2>🔍 SMC Triangle Scanner (H1 / M15)</h2>
+
+<table>
+<thead>
+<tr><th>Coin</th><th>TF</th><th>Bias</th><th>Status</th></tr>
+</thead>
+<tbody id="rows"></tbody>
+</table>
+
+<script>
+async function load() {
+  const res = await fetch("/scan");
+  const data = await res.json();
+  const rows = document.getElementById("rows");
+  rows.innerHTML = "";
+  data.forEach(d => {
+    rows.innerHTML += `
+      <tr>
+        <td>${d.symbol}</td>
+        <td>${d.tf}</td>
+        <td class="${d.bias}">${d.bias}</td>
+        <td>${d.status}</td>
+      </tr>`;
+  });
+}
+setInterval(load, 15000);
+load();
+</script>
+
+</body>
+</html>
